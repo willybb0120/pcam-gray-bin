@@ -1,0 +1,18 @@
+# Coordinates for IMG0056
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 247, 80
+Left_Heel, 219, 414
+Left_Forefoot_L, 161, 192
+Left_Forefoot_R, 279, 163
+Left_Last3_L, 180, 352
+Left_Last3_R, 255, 352
+#
+# Right Foot (6 points)
+Right_Toe, 408, 66
+Right_Heel, 389, 395
+Right_Forefoot_L, 361, 152
+Right_Forefoot_R, 495, 141
+Right_Last3_L, 355, 349
+Right_Last3_R, 433, 349

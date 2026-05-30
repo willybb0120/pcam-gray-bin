@@ -1,0 +1,18 @@
+# Coordinates for IMG0057
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 155, 39
+Left_Heel, 171, 386
+Left_Forefoot_L, 64, 122
+Left_Forefoot_R, 195, 128
+Left_Last3_L, 123, 323
+Left_Last3_R, 204, 323
+#
+# Right Foot (6 points)
+Right_Toe, 446, 64
+Right_Heel, 450, 399
+Right_Forefoot_L, 416, 150
+Right_Forefoot_R, 544, 183
+Right_Last3_L, 411, 349
+Right_Last3_R, 494, 349

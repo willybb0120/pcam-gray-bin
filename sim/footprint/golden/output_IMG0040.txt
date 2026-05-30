@@ -1,0 +1,18 @@
+# Coordinates for IMG0040
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 226, 74
+Left_Heel, 210, 420
+Left_Forefoot_L, 140, 203
+Left_Forefoot_R, 268, 169
+Left_Last3_L, 166, 351
+Left_Last3_R, 250, 351
+#
+# Right Foot (6 points)
+Right_Toe, 417, 74
+Right_Heel, 358, 413
+Right_Forefoot_L, 339, 169
+Right_Forefoot_R, 460, 119
+Right_Last3_L, 325, 355
+Right_Last3_R, 408, 355

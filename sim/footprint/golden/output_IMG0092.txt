@@ -1,0 +1,18 @@
+# Coordinates for IMG0092
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 248, 62
+Left_Heel, 221, 411
+Left_Forefoot_L, 140, 181
+Left_Forefoot_R, 281, 146
+Left_Last3_L, 168, 320
+Left_Last3_R, 260, 320
+#
+# Right Foot (6 points)
+Right_Toe, 451, 67
+Right_Heel, 436, 414
+Right_Forefoot_L, 413, 153
+Right_Forefoot_R, 545, 168
+Right_Last3_L, 401, 350
+Right_Last3_R, 494, 350

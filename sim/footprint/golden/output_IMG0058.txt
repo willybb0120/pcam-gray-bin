@@ -1,0 +1,18 @@
+# Coordinates for IMG0058
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 198, 102
+Left_Heel, 202, 422
+Left_Forefoot_L, 125, 216
+Left_Forefoot_R, 253, 187
+Left_Last3_L, 160, 358
+Left_Last3_R, 233, 358
+#
+# Right Foot (6 points)
+Right_Toe, 433, 93
+Right_Heel, 403, 415
+Right_Forefoot_L, 374, 180
+Right_Forefoot_R, 504, 189
+Right_Last3_L, 384, 321
+Right_Last3_R, 459, 321

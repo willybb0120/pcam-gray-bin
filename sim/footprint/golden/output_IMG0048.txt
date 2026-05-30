@@ -1,0 +1,18 @@
+# Coordinates for IMG0048
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 274, 76
+Left_Heel, 258, 398
+Left_Forefoot_L, 171, 137
+Left_Forefoot_R, 304, 154
+Left_Last3_L, 214, 338
+Left_Last3_R, 289, 338
+#
+# Right Foot (6 points)
+Right_Toe, 456, 96
+Right_Heel, 466, 417
+Right_Forefoot_L, 411, 178
+Right_Forefoot_R, 543, 206
+Right_Last3_L, 431, 366
+Right_Last3_R, 509, 366

@@ -1,0 +1,18 @@
+# Coordinates for IMG0023
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 194, 64
+Left_Heel, 157, 426
+Left_Forefoot_L, 79, 198
+Left_Forefoot_R, 224, 157
+Left_Last3_L, 106, 342
+Left_Last3_R, 193, 342
+#
+# Right Foot (6 points)
+Right_Toe, 393, 63
+Right_Heel, 398, 432
+Right_Forefoot_L, 358, 157
+Right_Forefoot_R, 499, 202
+Right_Last3_L, 351, 384
+Right_Last3_R, 459, 384

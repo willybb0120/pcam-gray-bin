@@ -1,0 +1,18 @@
+# Coordinates for IMG0025
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 133, 75
+Left_Heel, 202, 410
+Left_Forefoot_L, 56, 153
+Left_Forefoot_R, 184, 164
+Left_Last3_L, 151, 358
+Left_Last3_R, 228, 358
+#
+# Right Foot (6 points)
+Right_Toe, 469, 85
+Right_Heel, 447, 421
+Right_Forefoot_L, 428, 170
+Right_Forefoot_R, 554, 199
+Right_Last3_L, 413, 369
+Right_Last3_R, 490, 369

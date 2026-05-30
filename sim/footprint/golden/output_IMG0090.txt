@@ -1,0 +1,18 @@
+# Coordinates for IMG0090
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 191, 59
+Left_Heel, 178, 387
+Left_Forefoot_L, 99, 123
+Left_Forefoot_R, 225, 147
+Left_Last3_L, 138, 338
+Left_Last3_R, 216, 338
+#
+# Right Foot (6 points)
+Right_Toe, 411, 122
+Right_Heel, 388, 443
+Right_Forefoot_L, 374, 208
+Right_Forefoot_R, 508, 201
+Right_Last3_L, 361, 372
+Right_Last3_R, 449, 372

@@ -1,0 +1,18 @@
+# Coordinates for IMG0045
+# Format: PointName, X, Y
+#
+# Left Foot (6 points)
+Left_Toe, 230, 83
+Left_Heel, 162, 407
+Left_Forefoot_L, 116, 190
+Left_Forefoot_R, 250, 110
+Left_Last3_L, 124, 342
+Left_Last3_R, 200, 342
+#
+# Right Foot (6 points)
+Right_Toe, 431, 69
+Right_Heel, 466, 404
+Right_Forefoot_L, 400, 153
+Right_Forefoot_R, 530, 187
+Right_Last3_L, 430, 346
+Right_Last3_R, 509, 346
