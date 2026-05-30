@@ -42,6 +42,7 @@ module footprint_measure_core #(
     reg [RW-1:0] s_last, s_mid;
     reg [15:0]   s_ff, s_hl, s_len;
     reg          s_foot;   // 0=左 1=右
+    reg          armed;    // 已對齊 frame(看到 i_sof 後拉高)
 
     localparam INF_X = {CW{1'b1}};  // 哨兵: 最大值
 
@@ -58,6 +59,7 @@ module footprint_measure_core #(
             state   <= S_CLEAR;
             clr_idx <= 0;
             col <= 0; row <= 0;
+            armed <= 1'b0;
             o_done <= 1'b0;
             o_left_len<=0; o_left_ff<=0; o_left_hl<=0;
             o_right_len<=0; o_right_ff<=0; o_right_hl<=0;
@@ -71,16 +73,20 @@ module footprint_measure_core #(
                 row_min_x[1][clr_idx] <= INF_X; row_max_x[1][clr_idx] <= 0;
                 if (clr_idx == IMG_HEIGHT-1) begin
                     clr_idx <= 0; state <= S_RECV;
-                    col <= 0; row <= 0;
+                    col <= 0; row <= 0; armed <= 1'b0;
                     first_row[0]<=IMG_HEIGHT; first_row[1]<=IMG_HEIGHT;
                     last_row[0]<=0; last_row[1]<=0;
                     o_done <= 1'b0;
                 end else clr_idx <= clr_idx + 1'b1;
             end
 
-            // 收像素, 記每列邊緣
+            // 收像素, 記每列邊緣。armed 前等 i_sof 對齊 frame 起始
             S_RECV: begin
-                if (i_valid) begin
+                if (i_valid && (armed || i_sof)) begin
+                    // i_sof 那拍: 此像素視為 (col=0,row=0)
+                    if (i_sof) begin
+                        col <= 0; row <= 0; armed <= 1'b1;
+                    end
                     if (i_pixel) begin
                         if (col < X_MID) begin // 左腳
                             if (col < row_min_x[0][row]) row_min_x[0][row] <= col;
