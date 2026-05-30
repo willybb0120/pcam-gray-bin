@@ -17,6 +17,10 @@ vivado_workspace/ip_upgrade.log
 vivado_workspace/dfx_runtime.txt
 vivado_workspace/NA/
 
+# Vivado 中間產物（任意位置，含 repo 根目錄）
+.Xil/
+dfx_runtime.txt
+
 # Bitstream 與匯出硬體（可重新生成）
 vivado_workspace/*.xsa
 *.bit
