@@ -8,6 +8,7 @@ module tb_AXI_FootprintMeasure;
     reg  m_tready;
     reg [4:0] araddr; reg arvalid; wire arready;
     wire [31:0] rdata; wire [1:0] rresp; wire rvalid; reg rready;
+    wire awready, wready, bvalid; wire [1:0] bresp;
 
     AXI_FootprintMeasure #(.IMG_WIDTH(W),.IMG_HEIGHT(H),.X_MID(320),.THRESHOLD(8'd128)) dut (
         .StreamClk(clk), .sStreamReset_n(rst_n),
@@ -16,6 +17,10 @@ module tb_AXI_FootprintMeasure;
         .m_axis_video_tready(m_tready), .m_axis_video_tdata(m_tdata),
         .m_axis_video_tvalid(m_tvalid), .m_axis_video_tuser(m_tuser), .m_axis_video_tlast(m_tlast),
         .AxiLiteClk(clk), .aAxiLiteReset_n(rst_n),
+        // 寫通道未使用(tie-off)
+        .s_axi_awaddr(5'd0), .s_axi_awvalid(1'b0), .s_axi_awready(awready),
+        .s_axi_wdata(32'd0), .s_axi_wstrb(4'd0), .s_axi_wvalid(1'b0), .s_axi_wready(wready),
+        .s_axi_bresp(bresp), .s_axi_bvalid(bvalid), .s_axi_bready(1'b1),
         .s_axi_araddr(araddr), .s_axi_arvalid(arvalid), .s_axi_arready(arready),
         .s_axi_rdata(rdata), .s_axi_rresp(rresp), .s_axi_rvalid(rvalid), .s_axi_rready(rready)
     );
@@ -55,8 +60,10 @@ module tb_AXI_FootprintMeasure;
             s_tlast <= ((idx % W)==(W-1));
         end
         @(posedge clk); s_tvalid<=0; s_tuser<=0; s_tlast<=0;
-        repeat (H+10) @(posedge clk);  // 等掃描完成
-        axi_read(5'h00); $display("STATUS done=%0d", tmp[0]);
+        // 輪詢 STATUS.done 直到結果有效(掃描兩腳各~480列, 需約 1000+ cycle)
+        tmp=0;
+        while (tmp[0]==1'b0) axi_read(5'h00);
+        $display("STATUS done=%0d", tmp[0]);
         axi_read(5'h04); vals[0]=tmp[15:0];
         axi_read(5'h08); vals[1]=tmp[15:0];
         axi_read(5'h0C); vals[2]=tmp[15:0];

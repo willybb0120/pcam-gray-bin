@@ -21,12 +21,27 @@ module AXI_FootprintMeasure #(
     output reg         m_axis_video_tvalid,
     output reg         m_axis_video_tuser,
     output reg         m_axis_video_tlast,
-    // AXI-Lite(只讀)
+    // AXI-Lite(完整 5 通道; 結果為唯讀, 寫通道僅握手不改狀態)
     input  wire        AxiLiteClk,
     input  wire        aAxiLiteReset_n,
+    // 寫位址通道
+    input  wire [4:0]  s_axi_awaddr,
+    input  wire        s_axi_awvalid,
+    output wire        s_axi_awready,
+    // 寫資料通道
+    input  wire [31:0] s_axi_wdata,
+    input  wire [3:0]  s_axi_wstrb,
+    input  wire        s_axi_wvalid,
+    output wire        s_axi_wready,
+    // 寫回應通道
+    output wire [1:0]  s_axi_bresp,
+    output reg         s_axi_bvalid,
+    input  wire        s_axi_bready,
+    // 讀位址通道
     input  wire [4:0]  s_axi_araddr,
     input  wire        s_axi_arvalid,
     output wire        s_axi_arready,
+    // 讀資料通道
     output reg  [31:0] s_axi_rdata,
     output wire [1:0]  s_axi_rresp,
     output reg         s_axi_rvalid,
@@ -88,6 +103,27 @@ module AXI_FootprintMeasure #(
     always @(posedge AxiLiteClk) begin
         if (!aAxiLiteReset_n) begin done_meta<=0; done_sync<=0; end
         else begin done_meta <= c_done; done_sync <= done_meta; end
+    end
+
+    // ---- AXI-Lite 寫(僅握手, 無可寫暫存器; 讓 Vivado 推斷完整 S_AXI) ----
+    reg aw_hold, w_hold;
+    assign s_axi_awready = !aw_hold;
+    assign s_axi_wready  = !w_hold;
+    assign s_axi_bresp   = 2'b00;
+    wire aw_acc = s_axi_awvalid && s_axi_awready;
+    wire w_acc  = s_axi_wvalid  && s_axi_wready;
+    always @(posedge AxiLiteClk) begin
+        if (!aAxiLiteReset_n) begin
+            aw_hold<=0; w_hold<=0; s_axi_bvalid<=0;
+        end else begin
+            if (s_axi_bvalid && s_axi_bready) s_axi_bvalid<=0;
+            if (aw_acc) aw_hold<=1;
+            if (w_acc)  w_hold<=1;
+            // AW 與 W 都到齊 → 回 B(不寫任何狀態, 結果暫存器為唯讀)
+            if (!s_axi_bvalid && (aw_hold||aw_acc) && (w_hold||w_acc)) begin
+                aw_hold<=0; w_hold<=0; s_axi_bvalid<=1;
+            end
+        end
     end
 
     // ---- AXI-Lite 讀 ----
