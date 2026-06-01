@@ -9,6 +9,7 @@
 
 #include "MIPI_D_PHY_RX.h"
 #include "MIPI_CSI_2_RX.h"
+#include "AXI_FootprintMeasure.h"
 #include "xgpio.h"
 #include "sleep.h"
 
@@ -104,6 +105,9 @@ int main()
 	Xil_Out32(IMAGE_MODE_SELECT_BASEADDR + 4,  IMG_MODE_THRESHOLD);
 	xil_printf("Image mode: 0 (original). Press BTN0 to cycle.\r\n");
 
+	xil_printf("Footprint IP base = 0x%08X\r\n", (unsigned)FOOTPRINT_MEASURE_BASEADDR);
+	xil_printf("切到 grayscale/binary 模式會自動讀出 footprint 三長度量測\r\n");
+
 	u32 btn_prev = 0;
 	while (1) {
 		u32 btn = XGpio_DiscreteRead(&gpio_btn, 1) & BUTTON_MASK;
@@ -113,6 +117,15 @@ int main()
 			const char* mode_str = (img_mode == 0) ? "original" :
 			                       (img_mode == 1) ? "grayscale" : "binary";
 			xil_printf("Image mode: %d (%s)\r\n", (int)img_mode, mode_str);
+
+			/* 灰階/二值模式下, footprint 才有乾淨前景可量測。
+			 * 等數個 frame 讓 IP 處理當前模式的影像, 再讀結果。*/
+			if (img_mode == 1 || img_mode == 2) {
+				usleep(200000);          // 等 ~6 frame(30fps) 確保 IP done
+				fpm_result_t r;
+				fpm_read(FOOTPRINT_MEASURE_BASEADDR, &r);
+				fpm_print(&r);
+			}
 			usleep(200000); // 200ms debounce
 		}
 		btn_prev = btn;

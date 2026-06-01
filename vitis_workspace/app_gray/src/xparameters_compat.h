@@ -51,4 +51,16 @@
 /* AXI GPIO (button) base address */
 #define BUTTON_GPIO_BASEADDR        XPAR_AXI_GPIO_0_BASEADDR
 
+/* AXI_FootprintMeasure base address.
+ * BD 整合後位址為 0x40001000(見 BD Address Editor)。
+ * Vitis 重建 platform 後 xparameters.h 會生成 XPAR 名稱, 名稱可能因
+ * 命名規則而異, 故以多重 fallback 處理; 最終 fallback 為已知硬體位址。*/
+#if defined(XPAR_AXI_FOOTPRINTMEASURE_0_BASEADDR)
+  #define FOOTPRINT_MEASURE_BASEADDR  XPAR_AXI_FOOTPRINTMEASURE_0_BASEADDR
+#elif defined(XPAR_AXI_FOOTPRINTMEASURE_0_S_AXI_BASEADDR)
+  #define FOOTPRINT_MEASURE_BASEADDR  XPAR_AXI_FOOTPRINTMEASURE_0_S_AXI_BASEADDR
+#else
+  #define FOOTPRINT_MEASURE_BASEADDR  0x40001000U
+#endif
+
 #endif /* XPARAMETERS_COMPAT_H */
