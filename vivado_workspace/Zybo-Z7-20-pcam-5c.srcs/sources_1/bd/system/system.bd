@@ -41,8 +41,7 @@
         "m05_couplers": {},
         "m06_couplers": {},
         "m07_couplers": {},
-        "m08_couplers": {},
-        "m09_couplers": {}
+        "m08_couplers": {}
       },
       "rgb2dvi_0": "",
       "rst_clk_wiz_0_50M": "",
@@ -2991,7 +2990,7 @@
         "xci_name": "system_ps7_0_axi_periph_0",
         "parameters": {
           "NUM_MI": {
-            "value": "10"
+            "value": "9"
           },
           "SYNCHRONIZATION_STAGES": {
             "value": "2"
@@ -3098,17 +3097,6 @@
             }
           },
           "M08_AXI": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-            "hdl_attributes": {
-              "LOCKED": {
-                "value": "FALSE",
-                "value_src": "default"
-              }
-            }
-          },
-          "M09_AXI": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
@@ -3293,22 +3281,6 @@
           "M08_ARESETN": {
             "type": "rst",
             "direction": "I"
-          },
-          "M09_ACLK": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "M09_AXI"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "M09_ARESETN"
-              }
-            }
-          },
-          "M09_ARESETN": {
-            "type": "rst",
-            "direction": "I"
           }
         },
         "components": {
@@ -3319,7 +3291,7 @@
             "has_run_ip_tcl": "true",
             "parameters": {
               "NUM_MI": {
-                "value": "10"
+                "value": "9"
               },
               "NUM_SI": {
                 "value": "1"
@@ -3331,10 +3303,6 @@
             "interface_ports": {
               "S00_AXI": {
                 "bd_attributes": {
-                  "BRIDGES": {
-                    "value": "M00_AXI:M01_AXI:M02_AXI:M03_AXI:M04_AXI:M05_AXI:M06_AXI:M07_AXI:M08_AXI:M09_AXI",
-                    "value_src": "auto"
-                  },
                   "TYPE": {
                     "value": "interior",
                     "value_src": "default"
@@ -3351,8 +3319,7 @@
                   "M05_AXI",
                   "M06_AXI",
                   "M07_AXI",
-                  "M08_AXI",
-                  "M09_AXI"
+                  "M08_AXI"
                 ]
               },
               "M00_AXI": {
@@ -3420,14 +3387,6 @@
                 }
               },
               "M08_AXI": {
-                "bd_attributes": {
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "M09_AXI": {
                 "bd_attributes": {
                   "TYPE": {
                     "value": "interior",
@@ -4179,74 +4138,6 @@
                 ]
               }
             }
-          },
-          "m09_couplers": {
-            "interface_ports": {
-              "M_AXI": {
-                "mode": "Master",
-                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "S_AXI": {
-                "mode": "Slave",
-                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              }
-            },
-            "ports": {
-              "M_ACLK": {
-                "type": "clk",
-                "direction": "I",
-                "parameters": {
-                  "ASSOCIATED_BUSIF": {
-                    "value": "M_AXI"
-                  },
-                  "ASSOCIATED_RESET": {
-                    "value": "M_ARESETN"
-                  }
-                }
-              },
-              "M_ARESETN": {
-                "type": "rst",
-                "direction": "I"
-              },
-              "S_ACLK": {
-                "type": "clk",
-                "direction": "I",
-                "parameters": {
-                  "ASSOCIATED_BUSIF": {
-                    "value": "S_AXI"
-                  },
-                  "ASSOCIATED_RESET": {
-                    "value": "S_ARESETN"
-                  }
-                }
-              },
-              "S_ARESETN": {
-                "type": "rst",
-                "direction": "I"
-              }
-            },
-            "interface_nets": {
-              "m09_couplers_to_m09_couplers": {
-                "interface_ports": [
-                  "S_AXI",
-                  "M_AXI"
-                ]
-              }
-            }
           }
         },
         "interface_nets": {
@@ -4302,12 +4193,6 @@
             "interface_ports": [
               "m08_couplers/M_AXI",
               "M08_AXI"
-            ]
-          },
-          "m09_couplers_to_ps7_0_axi_periph": {
-            "interface_ports": [
-              "m09_couplers/M_AXI",
-              "M09_AXI"
             ]
           },
           "ps7_0_axi_periph_to_s00_couplers": {
@@ -4374,12 +4259,6 @@
             "interface_ports": [
               "xbar/M08_AXI",
               "m08_couplers/S_AXI"
-            ]
-          },
-          "xbar_to_m09_couplers": {
-            "interface_ports": [
-              "xbar/M09_AXI",
-              "m09_couplers/S_AXI"
             ]
           }
         },
@@ -4492,18 +4371,6 @@
               "m08_couplers/M_ARESETN"
             ]
           },
-          "M09_ACLK_1": {
-            "ports": [
-              "M09_ACLK",
-              "m09_couplers/M_ACLK"
-            ]
-          },
-          "M09_ARESETN_1": {
-            "ports": [
-              "M09_ARESETN",
-              "m09_couplers/M_ARESETN"
-            ]
-          },
           "S00_ACLK_1": {
             "ports": [
               "S00_ACLK",
@@ -4529,8 +4396,7 @@
               "m05_couplers/S_ACLK",
               "m06_couplers/S_ACLK",
               "m07_couplers/S_ACLK",
-              "m08_couplers/S_ACLK",
-              "m09_couplers/S_ACLK"
+              "m08_couplers/S_ACLK"
             ]
           },
           "ps7_0_axi_periph_ARESETN_net": {
@@ -4546,8 +4412,7 @@
               "m05_couplers/S_ARESETN",
               "m06_couplers/S_ARESETN",
               "m07_couplers/S_ARESETN",
-              "m08_couplers/S_ARESETN",
-              "m09_couplers/S_ARESETN"
+              "m08_couplers/S_ARESETN"
             ]
           }
         }
@@ -4755,16 +4620,16 @@
         "has_run_ip_tcl": "true",
         "parameters": {
           "IMG_HEIGHT": {
-            "value": "720"
+            "value": "1080"
           },
           "IMG_WIDTH": {
-            "value": "1280"
+            "value": "1920"
           },
           "THRESHOLD": {
             "value": "\"10000000\""
           },
           "X_MID": {
-            "value": "640"
+            "value": "960"
           }
         },
         "interface_ports": {
@@ -5140,7 +5005,6 @@
           "ps7_0_axi_periph/M06_ARESETN",
           "axi_gpio_0/s_axi_aresetn",
           "ps7_0_axi_periph/M07_ARESETN",
-          "ps7_0_axi_periph/M09_ARESETN",
           "ps7_0_axi_periph/M08_ARESETN",
           "AXI_FootprintMeasure_0/aAxiLiteReset_n"
         ]
@@ -5186,7 +5050,6 @@
           "ps7_0_axi_periph/M06_ACLK",
           "axi_gpio_0/s_axi_aclk",
           "ps7_0_axi_periph/M07_ACLK",
-          "ps7_0_axi_periph/M09_ACLK",
           "ps7_0_axi_periph/M08_ACLK",
           "AXI_FootprintMeasure_0/AxiLiteClk"
         ]
