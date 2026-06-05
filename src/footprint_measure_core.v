@@ -30,8 +30,9 @@ module footprint_measure_core #(
     localparam INF_X = {CW{1'b1}};
 
     // ---- 兩塊 BRAM: word = {min[21:11], max[10:0]} ----
-    reg [2*CW-1:0] mem_l [0:IMG_HEIGHT-1];
-    reg [2*CW-1:0] mem_r [0:IMG_HEIGHT-1];
+    // (* ram_style = "block" *) 強制推斷成 Block RAM(避免退回分散式暫存器)
+    (* ram_style = "block" *) reg [2*CW-1:0] mem_l [0:IMG_HEIGHT-1];
+    (* ram_style = "block" *) reg [2*CW-1:0] mem_r [0:IMG_HEIGHT-1];
     reg [AW-1:0]   waddr;
     reg [2*CW-1:0] wdata_l, wdata_r;
     reg            we;
