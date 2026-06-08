@@ -16,6 +16,10 @@
 
 #include "xil_types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define FPSW_W       1920
 #define FPSW_H       1080
 #define FPSW_XMID    960
@@ -45,5 +49,9 @@ int fpsw_analyze_and_mark(u8 *fb, int x_lo, int x_hi, u8 *label_buf, foot_pts_t 
 
 /* 對整張畫面(左右腳)分析+標點, 並印 UART */
 void fpsw_run(u8 *fb, u8 *label_buf);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FOOTPRINT_SW_H_ */

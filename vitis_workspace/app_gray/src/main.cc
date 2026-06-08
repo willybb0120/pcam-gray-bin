@@ -13,9 +13,7 @@
 #include "xgpio.h"
 #include "sleep.h"
 
-extern "C" {
 #include "footprint_sw.h"
-}
 
 
 #define IRPT_CTL_DEVID 		XPAR_PS7_SCUGIC_0_DEVICE_ID
