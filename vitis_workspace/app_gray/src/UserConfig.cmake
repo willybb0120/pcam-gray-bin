@@ -1,6 +1,7 @@
 set(USER_LINKER_SCRIPT "${CMAKE_SOURCE_DIR}/lscript.ld")
 
 set(USER_COMPILE_SOURCES
+"footprint_sw.c"
 "main.cc"
 "ov5640/OV5640.cpp"
 "platform/platform.c"

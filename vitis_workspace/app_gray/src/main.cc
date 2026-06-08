@@ -13,6 +13,10 @@
 #include "xgpio.h"
 #include "sleep.h"
 
+extern "C" {
+#include "footprint_sw.h"
+}
+
 
 #define IRPT_CTL_DEVID 		XPAR_PS7_SCUGIC_0_DEVICE_ID
 #define GPIO_DEVID			XPAR_PS7_GPIO_0_DEVICE_ID
@@ -26,6 +30,8 @@
 
 #define DDR_BASE_ADDR		XPAR_DDR_MEM_BASEADDR
 #define MEM_BASE_ADDR		(DDR_BASE_ADDR + 0x0A000000)
+/* 軟體標點 label buffer(W*H=2MB), 放 frame buffers(到 ~0x0B1CC400)之後的空位 */
+#define LABEL_BUF_ADDR		(DDR_BASE_ADDR + 0x0C000000)
 
 #define GAMMA_BASE_ADDR     XPAR_AXI_GAMMACORRECTION_0_BASEADDR
 
@@ -121,11 +127,12 @@ int main()
 				usleep(100000);   // 等寫通道確實停下
 				frozen = 1;
 				xil_printf("\r\n=== 已凍結畫面(拍照) ===\r\n");
+				/* 硬體 IP 的量測值(參考) */
 				fpm_result_t r;
 				fpm_read(FOOTPRINT_MEASURE_BASEADDR, &r);
 				fpm_print(&r);
-				xil_printf("dump 指令(Vitis XSCT): mrd -bin -file frame.bin 0x%08X %u\r\n",
-				           (unsigned)MEM_BASE_ADDR, (unsigned)(1920u*1080u));
+				/* 軟體標點: 分析凍結畫面+畫紅綠藍點到 frame buffer */
+				fpsw_run((u8*)MEM_BASE_ADDR, (u8*)LABEL_BUF_ADDR);
 			} else {
 				/* 解凍: 恢復 VDMA 寫通道 → 回即時 */
 				vdma_driver.unfreezeWrite();
