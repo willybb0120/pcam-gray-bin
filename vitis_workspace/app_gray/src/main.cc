@@ -99,37 +99,43 @@ int main()
 	XGpio_Initialize(&gpio_btn, BUTTON_GPIO_BASEADDR);
 	XGpio_SetDataDirection(&gpio_btn, 1, 0xFFFFFFFFU); // channel 1 all inputs
 
-	// Set initial image mode: 0=original, write threshold default
-	u32 img_mode = 0;
-	Xil_Out32(IMAGE_MODE_SELECT_BASEADDR,      img_mode);
+	/* 固定 binary 模式(腳印量測前提: 乾淨二值前景) */
+	Xil_Out32(IMAGE_MODE_SELECT_BASEADDR,      2u);          // 2 = binary
 	Xil_Out32(IMAGE_MODE_SELECT_BASEADDR + 4,  IMG_MODE_THRESHOLD);
-	xil_printf("Image mode: 0 (original). Press BTN0 to cycle.\r\n");
+	xil_printf("Mode = binary (fixed). Footprint IP base = 0x%08X\r\n",
+	           (unsigned)FOOTPRINT_MEASURE_BASEADDR);
+	xil_printf("BTN0: 拍照凍結+量測 / 再按一次解凍回即時\r\n");
 
-	xil_printf("Footprint IP base = 0x%08X\r\n", (unsigned)FOOTPRINT_MEASURE_BASEADDR);
-	xil_printf("切到 grayscale/binary 模式會自動讀出 footprint 三長度量測\r\n");
+	/* 拍照診斷需要的 frame buffer 資訊(供電腦 dump DDR 用) */
+	xil_printf("FRAME_BUF_BASE = 0x%08X\r\n", (unsigned)MEM_BASE_ADDR);
+	xil_printf("RESOLUTION = 1920x1080\r\n");
 
+	int frozen = 0;
 	u32 btn_prev = 0;
 	while (1) {
 		u32 btn = XGpio_DiscreteRead(&gpio_btn, 1) & BUTTON_MASK;
 		if (btn && !btn_prev) {
-			img_mode = (img_mode + 1) % 3;
-			Xil_Out32(IMAGE_MODE_SELECT_BASEADDR, img_mode);
-			const char* mode_str = (img_mode == 0) ? "original" :
-			                       (img_mode == 1) ? "grayscale" : "binary";
-			xil_printf("Image mode: %d (%s)\r\n", (int)img_mode, mode_str);
-
-			/* 灰階/二值模式下, footprint 才有乾淨前景可量測。
-			 * 等數個 frame 讓 IP 處理當前模式的影像, 再讀結果。*/
-			if (img_mode == 1 || img_mode == 2) {
-				usleep(200000);          // 等 ~6 frame(30fps) 確保 IP done
+			if (!frozen) {
+				/* 拍照: 停 VDMA 寫通道 → 畫面凍結在 DDR(讀通道續顯示) */
+				vdma_driver.freezeWrite();
+				usleep(100000);   // 等寫通道確實停下
+				frozen = 1;
+				xil_printf("\r\n=== 已凍結畫面(拍照) ===\r\n");
 				fpm_result_t r;
 				fpm_read(FOOTPRINT_MEASURE_BASEADDR, &r);
 				fpm_print(&r);
+				xil_printf("dump 指令(Vitis XSCT): mrd -bin -file frame.bin 0x%08X %u\r\n",
+				           (unsigned)MEM_BASE_ADDR, (unsigned)(1920u*1080u));
+			} else {
+				/* 解凍: 恢復 VDMA 寫通道 → 回即時 */
+				vdma_driver.unfreezeWrite();
+				frozen = 0;
+				xil_printf("=== 解凍, 回即時 ===\r\n");
 			}
-			usleep(200000); // 200ms debounce
+			usleep(200000); // debounce
 		}
 		btn_prev = btn;
-		usleep(10000); // 10ms poll interval
+		usleep(10000);
 	}
 
 

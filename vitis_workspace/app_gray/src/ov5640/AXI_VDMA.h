@@ -225,6 +225,16 @@ public:
 			throw std::runtime_error(__FILE__ ":" LINE_STRING);
 		}
 	}
+	// 拍照凍結: 停寫通道(相機停止寫 DDR), 讀通道續顯示 → 畫面凍結, buffer 內容保留
+	void freezeWrite()
+	{
+		XAxiVdma_DmaStop(&drv_inst_, XAXIVDMA_WRITE);
+	}
+	// 解凍: 恢復寫通道 → 回即時(等同 enableWrite)
+	void unfreezeWrite()
+	{
+		XAxiVdma_DmaStart(&drv_inst_, XAXIVDMA_WRITE);
+	}
 	void readHandler(uint32_t irq_types)
 	{
 		std::cout << "VDMA:read complete" << std::endl;
